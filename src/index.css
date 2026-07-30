@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-ink-900 text-ink-100 font-sans antialiased select-none;
+    width: 380px;
+    height: 580px;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+}
+
+/* Subtle Sumi-e Ink grain overlay */
+.bg-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #0f0f12;
+}
+::-webkit-scrollbar-thumb {
+  background: #2e2e37;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #636375;
+}
+
+/* Dusty Red button hover glow effect */
+.btn-dusty-primary {
+  background-color: #d93838;
+  color: #ffffff;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 14px rgba(217, 56, 56, 0.35);
+}
+
+.btn-dusty-primary:hover {
+  background-color: #e55353;
+  box-shadow: 0 6px 20px rgba(229, 83, 83, 0.5);
+  transform: translateY(-1px);
+}
+
+.btn-dusty-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(217, 56, 56, 0.3);
+}
+
+/* Input focus effect */
+.ink-input {
+  @apply bg-ink-850 border border-ink-700 text-ink-100 rounded px-3 py-1.5 text-xs font-mono focus:outline-none focus:border-dusty-500 transition-colors;
+}
