@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FormBridge Sandbox Test Form</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --surface: #13141c;
+      --border: #232533;
+      --text: #e2e4ed;
+      --text-muted: #8b8ea8;
+      --accent-red: #d93838;
+      --accent-hover: #e55353;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    h1 {
+      font-family: 'DM Mono', monospace;
+      font-size: 24px;
+      margin-top: 0;
+      margin-bottom: 8px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge {
+      font-size: 11px;
+      background: var(--accent-red);
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-family: 'DM Mono', monospace;
+    }
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+    .section-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-red);
+      margin-top: 28px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-family: 'DM Mono', monospace;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    textarea,
+    select {
+      width: 100%;
+      background: #090a0e;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.2s ease;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--accent-red);
+      box-shadow: 0 0 10px rgba(217, 56, 56, 0.3);
+    }
+    .react-state-display {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: #636375;
+      margin-top: 4px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .btn-submit {
+      margin-top: 24px;
+      background: var(--accent-red);
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      font-family: 'DM Mono', monospace;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: background 0.2s ease;
+    }
+    .btn-submit:hover {
+      background: var(--accent-hover);
+    }
+    /* Google Forms style question container */
+    .gform-question {
+      background: #0d0e14;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .gform-title {
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>FormBridge Test Sandbox <span class="badge">MV3 Target</span></h1>
+    <p class="subtitle">Use this page to test FormBridge field detection, local fuzzy matching, React state safety, and dusty red review highlights.</p>
+
+    <form id="sample-form" onsubmit="event.preventDefault(); alert('Form Submitted!');">
+      
+      <!-- Section 1: Standard HTML Form -->
+      <div class="section-title">1. Standard HTML Form (Label + For ID)</div>
+      
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="applicant-first-name">First Name *</label>
+          <input type="text" id="applicant-first-name" name="firstName" placeholder="Enter first name" required />
+        </div>
+        <div class="form-group">
+          <label for="applicant-last-name">Last Name *</label>
+          <input type="text" id="applicant-last-name" name="lastName" placeholder="Enter last name" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="applicant-email">Email Address *</label>
+        <input type="email" id="applicant-email" name="email" placeholder="alex@example.com" required />
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="applicant-phone">Phone Number</label>
+          <input type="tel" id="applicant-phone" name="phone" placeholder="+1 (555) 000-0000" />
+        </div>
+        <div class="form-group">
+          <label for="applicant-linkedin">LinkedIn Profile URL</label>
+          <input type="url" id="applicant-linkedin" name="linkedin" placeholder="https://linkedin.com/in/..." />
+        </div>
+      </div>
+
+      <!-- Section 2: React-Controlled State Input Simulation -->
+      <div class="section-title">2. React-Controlled Input (State Trap Test)</div>
+      <div class="form-group">
+        <label for="react-input">GitHub Repository URL (React Bound)</label>
+        <input type="url" id="react-input" name="github" placeholder="https://github.com/..." />
+        <div class="react-state-display">React Internal State: <span id="react-state-value" style="color: #48bb78;">""</span></div>
+      </div>
+
+      <!-- Section 3: Google Forms Style (ARIA / Text Headers) -->
+      <div class="section-title">3. Google Forms / Typeform Style (No label[for])</div>
+      
+      <div class="gform-question">
+        <div class="gform-title">Where did you complete your undergraduate degree?</div>
+        <input type="text" aria-label="Where did you complete your undergraduate degree?" placeholder="University name" />
+      </div>
+
+      <div class="gform-question">
+        <div class="gform-title">Why do you want to join our team?</div>
+        <textarea rows="3" aria-label="Why do you want to join our team?" placeholder="Share your motivation..."></textarea>
+      </div>
+
+      <button type="submit" class="btn-submit">Submit Application</button>
+    </form>
+  </div>
+
+  <script>
+    // Simulate React internal state trap listener
+    const reactInput = document.getElementById('react-input');
+    const reactStateValue = document.getElementById('react-state-value');
+
+    if (reactInput && reactStateValue) {
+      reactInput.addEventListener('input', (e) => {
+        reactStateValue.textContent = '"' + e.target.value + '"';
+      });
+      reactInput.addEventListener('change', (e) => {
+        reactStateValue.textContent = '"' + e.target.value + '"';
+      });
+    }
+  </script>
+</body>
+</html>
